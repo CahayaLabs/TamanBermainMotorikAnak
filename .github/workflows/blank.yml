@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - run: unzip -q *.zip -d app
-      - run: npm ci && python3 build-www.py && npx cap sync android
+      - run: npm ci && npm i --no-save typescript@5 && python3 build-www.py && npx cap sync android
         working-directory: app
       - run: chmod +x gradlew && ./gradlew assembleDebug
         working-directory: app/android
